@@ -1,17 +1,10 @@
 import { useTodoStore } from "../../store";
 import translation from "@/todo/translation";
 import { useForm } from "react-hook-form";
-import * as yup from "yup";
 
 import { yupResolver } from "@hookform/resolvers/yup";
-
-type TodoFormData = {
-  title: string;
-};
-
-const schema = yup.object({
-  title: yup.string().required("require title"),
-}) as yup.ObjectSchema<TodoFormData>;
+import { TodoFormData } from "./types";
+import { schema } from "./validation";
 
 export default function TodoForm() {
   const { addTodo } = useTodoStore();
